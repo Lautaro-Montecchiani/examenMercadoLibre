@@ -2,6 +2,7 @@
 FROM gradle:8.5-jdk17-alpine AS build
 WORKDIR /app
 COPY . .
+RUN chmod +x ./gradlew
 RUN ./gradlew bootJar --no-daemon
 
 # Stage 2: Runtime
